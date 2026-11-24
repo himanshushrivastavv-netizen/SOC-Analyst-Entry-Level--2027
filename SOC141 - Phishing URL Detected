@@ -1,0 +1,28 @@
+# SOC Investigation & Incident Response Notes: SOC141 - Phishing URL Detected
+
+## 1. Incident Overview
+- **Alert Rule:** SOC141 - Phishing URL Detected
+- **Event ID:** 86[cite: 1]
+- **Severity:** High[cite: 1]
+- **Alert Type:** Proxy[cite: 1]
+- **Difficulty:** Beginner[cite: 1]
+- **Timestamp:** 2021-03-22T21:23:12+03:00[cite: 1]
+- **Target User:** `ellie` (`ellie@letsdefend.io`)[cite: 1]
+- **Source Host & IP:** `EmilyComp` (`172.16.17.49`)[cite: 1]
+- **Verdict:** True Positive (Playbook Score: 10 / 100%)[cite: 9]
+
+## 2. Threat & Artifact Details
+- **Request URL:** `http://mogagrocol.ru/wp-content/plugins/akismet/fv/index.php?email=ellie@letsdefend.io`[cite: 1]
+- **Destination Hostname:** `mogagrocol.ru`[cite: 1]
+- **Destination IP:** `91.189.114.8`[cite: 1]
+- **User Agent:** `Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.88 Safari/537.36`[cite: 1]
+- **Proxy Device Action:** Allowed[cite: 1]
+
+## 3. Investigation & Playbook Findings
+- **URL Analysis:** Analyzed URL/domain/IP and classified as **Malicious**[cite: 4, 9].
+- **Access Check:** Because proxy action was `Allowed` and activity occurred, confirmed as **Accessed** by `EmilyComp` (`172.16.17.49`)[cite: 1, 5, 9].
+- **Artifacts Recorded:** Added the malicious URL and related destination indicator into the playbook artifacts step[cite: 1, 7].
+
+## 4. Response & Remediation
+- **Containment:** Contained endpoint `EmilyComp` (`172.16.17.49`) via EDR to prevent further spread or credential misuse[cite: 1, 6].
+- **Closure:** Submitted final verdict as **True Positive** and closed the case[cite: 8, 9].
