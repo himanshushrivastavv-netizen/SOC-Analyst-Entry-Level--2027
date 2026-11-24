@@ -10,6 +10,7 @@ Welcome to my Security Operations Center (SOC) investigation portfolio. This rep
 | SOC205 | Malicious Macro Execution | Medium | True Positive | [View Report](./SOC205-Malicious-Macro-Execution) |
 | SOC325 | Unauthorized Cloud Region Access Attempt Detected | Low | True Positive | [View Report](./Lab%202) |
 | SOC101 | Phishing Mail Detected | Medium | True Positive | [View Report](./SOC101%20-%20Phishing%20Mail%20Detected) |
+| SOC141 | Phishing URL Detected | High | True Positive | [View Report](./SOC141%20-%20Phishing%20URL%20Detected) |
 
 ---
 
@@ -53,3 +54,9 @@ Welcome to my Security Operations Center (SOC) investigation portfolio. This rep
 - **Vector:** Phishing email from an external free Gmail account with a generic clickbait subject ("Its a Must have for your Phone") containing a malicious attachment/URL.
 - **Analysis & Outcome:** Exchange gateway logged `Device Action: Allowed` and the mail was delivered. Attachment/URL analysis confirmed it as malicious, and the user opened it. Remediation: endpoint isolation, mailbox purge, sender/IP/URL blocklisting, and credential reset.
 - **Key MITRE ATT&CK:** T1566 (Phishing), T1204 (User Execution).
+
+### [SOC141 - Phishing URL Detected](./SOC141%20-%20Phishing%20URL%20Detected)
+- **Event ID:** 86 | **Type:** Proxy | **Severity:** High[cite: 1]
+- **Target:** `ellie@letsdefend.io` | **Host:** `EmilyComp` (`172.16.17.49`)[cite: 1]
+- **Malicious Domain & IP:** `mogagrocol.ru` (`91.189.114.8`)[cite: 1]
+- **Vector:** Outbound HTTP request to a credential-harvesting phishing URL (`http://mogagrocol.ru/wp-content/plugins/akismet/fv/index.php?email=ellie@letsdefend.io`) embedding the target user's email address in the query string[cite: 1]
