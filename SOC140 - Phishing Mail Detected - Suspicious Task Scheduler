@@ -1,0 +1,29 @@
+# SOC Investigation & Incident Response Notes: SOC140 - Phishing Mail Detected - Suspicious Task Scheduler
+
+## 1. Incident Overview
+- **Alert Rule:** SOC140 - Phishing Mail Detected - Suspicious Task Scheduler
+- **Event ID:** 82
+- **Severity:** Medium
+- **Alert Type:** Exchange
+- **Difficulty:** Beginner
+- **Timestamp:** 2021-03-21T12:26:57+03:00
+- **Target User:** `mark` (`mark@letsdefend.io`)
+- **Source Sender:** `aaronluo@cmail.carleton.ca`
+- **Verdict:** True Positive (Playbook Score: 15+ / 100% success rate, SLA: 6.94)[cite: 6, 9, 12]
+
+## 2. Threat & Artifact Details
+- **E-mail Subject:** `COVID19 Vaccine`
+- **SMTP Address:** `189.162.189.159`
+- **Source Address:** `aaronluo@cmail.carleton.ca`
+- **Destination Address:** `mark@letsdefend.io`
+- **Email Security Record:** `2021-03-21 14:56:57` (Final Action: `Unknown`)
+- **Proxy/Alert Device Action:** Blocked[cite: 9, 11]
+
+## 3. Investigation & Playbook Findings
+- **Email & Telemetry Check:** Filtered Email Security by `aaronluo@cmail.carleton.ca` and located the matching `COVID19 Vaccine` email (`Final Action: Unknown`)[cite: 10, 11].
+- **Delivery Verification Miss:** Playbook flagged `Check If Mail Delivered to User?` as incorrect (`Delivered` submitted vs. `Not Delivered` expected), aligning with `Device Action: Blocked` and unconfirmed delivery in Email Security[cite: 9, 11, 12].
+- **URL/Attachment Analysis:** Completed the URL/attachment analysis step in the playbook[cite: 12].
+
+## 4. Response & Remediation
+- **Triage & Containment:** Treated as a confirmed phishing alert (`True Positive`) with no confirmed inbox delivery to `mark@letsdefend.io`[cite: 11, 12].
+- **Closure:** Closed the incident on `2026-12-22T12:20:02.447480+00:00` after playbook evaluation[cite: 12].
