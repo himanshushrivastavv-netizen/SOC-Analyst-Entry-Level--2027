@@ -11,6 +11,7 @@ Welcome to my Security Operations Center (SOC) investigation portfolio. This rep
 | SOC325 | Unauthorized Cloud Region Access Attempt Detected | Low | True Positive | [View Report](./Lab%202) |
 | SOC101 | Phishing Mail Detected | Medium | True Positive | [View Report](./SOC101%20-%20Phishing%20Mail%20Detected) |
 | SOC141 | Phishing URL Detected | High | True Positive | [View Report](./SOC141%20-%20Phishing%20URL%20Detected) |
+| SOC140 | Phishing Mail Detected - Suspicious Task Scheduler | Medium | True Positive | [View Report](./SOC140%20-%20Phishing%20Mail%20Detected%20-%20Suspicious%20Task%20Scheduler) |
 
 ---
 
@@ -56,7 +57,16 @@ Welcome to my Security Operations Center (SOC) investigation portfolio. This rep
 - **Key MITRE ATT&CK:** T1566 (Phishing), T1204 (User Execution).
 
 ### [SOC141 - Phishing URL Detected](./SOC141%20-%20Phishing%20URL%20Detected)
-- **Event ID:** 86 | **Type:** Proxy | **Severity:** High[cite: 1]
-- **Target:** `ellie@letsdefend.io` | **Host:** `EmilyComp` (`172.16.17.49`)[cite: 1]
-- **Malicious Domain & IP:** `mogagrocol.ru` (`91.189.114.8`)[cite: 1]
-- **Vector:** Outbound HTTP request to a credential-harvesting phishing URL (`http://mogagrocol.ru/wp-content/plugins/akismet/fv/index.php?email=ellie@letsdefend.io`) embedding the target user's email address in the query string[cite: 1]
+- **Event ID:** 86 | **Type:** Proxy | **Severity:** High
+- **Target:** `ellie@letsdefend.io` | **Host:** `EmilyComp` (`172.16.17.49`)
+- **Malicious Domain & IP:** `mogagrocol.ru` (`91.189.114.8`)
+- **Vector:** Outbound HTTP request to a credential-harvesting phishing URL (`http://mogagrocol.ru/wp-content/plugins/akismet/fv/index.php?email=ellie@letsdefend.io`) embedding the target user's email address in the query string.
+- **Analysis & Outcome:** Proxy logged `Device Action: Allowed` and confirmed access from `EmilyComp` (`172.16.17.49`). URL/domain/IP analysis classified the destination as malicious. Remediated by containing `EmilyComp` via EDR, recording indicators as playbook artifacts, and closing as **True Positive** (Playbook Score: 10 / 100%).
+
+### [SOC140 - Phishing Mail Detected - Suspicious Task Scheduler](./SOC140%20-%20Phishing%20Mail%20Detected%20-%20Suspicious%20Task%20Scheduler)
+- **Event ID:** 82 | **Type:** Exchange | **Severity:** Medium
+- **Target:** `mark@letsdefend.io`
+- **SMTP Address:** `189.162.189.159` | **Sender:** `aaronluo@cmail.carleton.ca`
+- **Vector:** Phishing email with subject `COVID19 Vaccine` flagged for suspicious Task Scheduler activity.
+- **Analysis & Outcome:** Alert telemetry logged `Device Action: Blocked` and Email Security showed `Final Action: Unknown` (`2021-03-21 14:56:57`). Completed URL/attachment analysis and confirmed no verified inbox delivery (`Not Delivered` expected vs. `Delivered` submitted in playbook). Closed as **True Positive** (Playbook Score: 10 / 67%, SLA: 6.94).
+- **Key MITRE ATT&CK:** T1566 (Phishing), T1053.005 (Scheduled Task).
